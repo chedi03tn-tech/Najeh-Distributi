@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najeh Distribution</title>
+
+    <!-- Google Fonts: Cairo (Work well for both) or Roboto/Inter for French -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Views will be injected here -->
+
+        <!-- Login View -->
+        <section id="login-view" class="view active">
+            <div class="glass-card login-card">
+                <div class="logo-3d">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+                <h1>Système de Distribution</h1>
+                <p>Najeh Distribution</p>
+
+                <div class="input-group">
+                    <input type="password" id="pin-input" placeholder="Entrez code PIN" maxlength="4">
+                    <div class="pin-display">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span
+                            class="dot"></span>
+                    </div>
+                </div>
+
+                <div class="keypad">
+                    <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+                    <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+                    <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+                    <button class="key action-key" data-action="clear"><i class="fa-solid fa-delete-left"></i></button>
+                    <button class="key">0</button>
+                    <button class="key action-key enter-key" data-action="enter"><i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Layout (Hidden on Login) -->
+        <div id="main-layout" class="hidden">
+            <nav class="sidebar glass-panel">
+                <div class="brand">
+                    <i class="fa-solid fa-cube fa-spin" style="--fa-animation-duration: 3s;"></i>
+                    <span>Najeh Dist.</span>
+                </div>
+                <ul class="nav-links">
+                    <li class="active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Tableau de bord
+                    </li>
+                    <li data-target="sales"><i class="fa-solid fa-cart-shopping"></i> Ventes</li>
+                    <li data-target="clients"><i class="fa-solid fa-users"></i> Clients</li>
+                    <li data-target="drivers"><i class="fa-solid fa-truck-fast"></i> Chauffeurs</li>
+                    <li data-target="reports"><i class="fa-solid fa-file-csv"></i> Rapports</li>
+                    <li data-target="settings"><i class="fa-solid fa-gear"></i> Paramètres</li>
+                </ul>
+                <div class="logout-btn" id="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+                </div>
+            </nav>
+
+            <main class="content-area">
+                <!-- Dashboard -->
+                <section id="dashboard-view" class="view active">
+                    <header>
+                        <h2>Tableau de bord</h2>
+                        <span class="date-display" id="date-display">--/--/----</span>
+                    </header>
+
+                    <div class="cards-grid">
+                        <div class="stat-card" data-tilt>
+                            <div class="icon-box color-1"><i class="fa-solid fa-sack-dollar"></i></div>
+                            <div class="info">
+                                <h3>Ventes Aujourd'hui</h3>
+                                <div class="number count-up" data-val="0" id="stat-today-sales">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-tilt>
+                            <div class="icon-box color-2"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div class="info">
+                                <h3>Ventes du Mois</h3>
+                                <div class="number count-up" data-val="0" id="stat-month-sales">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-tilt>
+                            <div class="icon-box color-3"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                            <div class="info">
+                                <h3>Profit Total</h3>
+                                <div class="number count-up" data-val="0" id="stat-profit">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card" data-tilt>
+                            <div class="icon-box color-4"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                            <div class="info">
+                                <h3>Dettes Actives</h3>
+                                <div class="number count-up" data-val="0" id="stat-debt">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sales View -->
+                <section id="sales-view" class="view hidden">
+                    <header>
+                        <h2>Gestion des Ventes</h2>
+                        <button class="btn-primary" id="btn-add-sale"><i class="fa-solid fa-plus"></i> Nouvelle
+                            Vente</button>
+                    </header>
+                    <div class="glass-panel table-container">
+                        <table id="sales-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date</th>
+                                    <th>Client</th>
+                                    <th>Chauffeur</th>
+                                    <th>Montant</th>
+                                    <th>Profit</th>
+                                    <th>État</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Clients View -->
+                <section id="clients-view" class="view hidden">
+                    <header>
+                        <h2>Liste des Clients</h2>
+                        <button class="btn-primary" id="btn-add-client"><i class="fa-solid fa-plus"></i> Nouveau
+                            Client</button>
+                    </header>
+                    <div class="glass-panel table-container">
+                        <table id="clients-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Téléphone</th>
+                                    <th>Dettes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Drivers View -->
+                <section id="drivers-view" class="view hidden">
+                    <header>
+                        <h2>Chauffeurs</h2>
+                        <button class="btn-primary" id="btn-add-driver"><i class="fa-solid fa-plus"></i> Nouveau
+                            Chauffeur</button>
+                    </header>
+                    <div class="glass-panel table-container">
+                        <table id="drivers-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Téléphone</th>
+                                    <th>Score</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reports View -->
+                <section id="reports-view" class="view hidden">
+                    <header>
+                        <h2>Rapports & Stats</h2>
+                    </header>
+                    <div class="glass-panel" style="padding: 30px; text-align: center;">
+                        <i class="fa-solid fa-file-csv"
+                            style="font-size: 4rem; margin-bottom: 20px; color: var(--success);"></i>
+                        <h3>Exporter les Données</h3>
+                        <p style="margin-bottom: 20px; opacity: 0.8;">Télécharger toutes les ventes en fichier CSV</p>
+                        <button class="btn-primary" id="btn-export-csv" style="margin: 0 auto;">
+                            <i class="fa-solid fa-download"></i> Exporter (CSV)
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Settings View -->
+                <section id="settings-view" class="view hidden">
+                    <header>
+                        <h2>Paramètres</h2>
+                    </header>
+                    <div class="glass-panel" style="padding: 30px;">
+                        <h3>Gestion des Données</h3>
+                        <p style="margin-bottom: 20px; opacity: 0.8; color: #ff9a9e;">Attention : Cette action effacera
+                            toutes les données locales.</p>
+                        <button class="btn-primary" id="btn-reset-data" style="background: var(--danger);">
+                            <i class="fa-solid fa-trash-can"></i> Réinitialiser (Supprimer Tout)
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="hidden">
+        <div class="glass-card modal" id="modal-container">
+            <!-- Dynamic Content -->
+        </div>
+    </div>
+
+    <script src="js/store.js" type="module"></script>
+    <script src="js/app.js" type="module"></script>
+</body>
+
+</html>
